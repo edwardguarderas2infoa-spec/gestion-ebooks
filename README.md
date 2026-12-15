@@ -2,7 +2,7 @@
 
 Proyecto integrador desarrollado en **Go** con programación funcional, encapsulación, manejo de errores, interfaces y servicios web.
 
-- **Autor:** Edward Guarderas (trabajo individual) · Ingeniería en Ciberseguridad, Universidad Internacional del Ecuador
+- **Autor:** Edward Guarderas · Ingeniería en Ciberseguridad, Universidad Internacional del Ecuador
 - **Fecha:** 14 de diciembre de 2026
 
 ## Objetivo
