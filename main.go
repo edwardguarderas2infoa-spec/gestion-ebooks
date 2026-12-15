@@ -4,11 +4,15 @@ import (
 	"bufio"
 	"errors"
 	"fmt"
+	"log"
+	"net/http"
 	"os"
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 
+	"github.com/edwardguarderas2infoa-spec/gestion-ebooks/api"
 	"github.com/edwardguarderas2infoa-spec/gestion-ebooks/biblioteca"
 	"github.com/edwardguarderas2infoa-spec/gestion-ebooks/busqueda"
 	"github.com/edwardguarderas2infoa-spec/gestion-ebooks/catalogo"
@@ -63,7 +67,28 @@ func mostrar(libros []*catalogo.Libro) {
 	}
 }
 
+// servirWeb inicia los servicios web. Los timeouts protegen al servidor de
+// clientes lentos o maliciosos que dejan conexiones abiertas (ataque Slowloris).
+func servirWeb() {
+	servidor := api.NuevoServidor()
+	servidor.Sembrar()
+	srv := &http.Server{
+		Addr:              ":8080",
+		Handler:           servidor.Manejador(),
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      10 * time.Second,
+	}
+	fmt.Println("Servicios web en http://localhost:8080 (Ctrl + C para detener)")
+	log.Fatal(srv.ListenAndServe())
+}
+
 func main() {
+	// "go run . web" inicia los servicios web; "go run ." abre el menú de consola.
+	if len(os.Args) > 1 && os.Args[1] == "web" {
+		servirWeb()
+		return
+	}
 	lector := bufio.NewReader(os.Stdin)
 
 	// repo se declara con el tipo interfaz: main no depende de que sea en memoria.

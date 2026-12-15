@@ -39,3 +39,41 @@ func (p *Progreso) Porcentaje() float64 {
 func (p *Progreso) Terminado() bool {
 	return p.paginaActual == p.totalPaginas
 }
+
+// clave identifica el progreso de un usuario en un libro.
+type clave struct {
+	usuario int
+	libro   int
+}
+
+// Seguimiento guarda el progreso de todos los lectores (un mapa por usuario+libro).
+type Seguimiento struct {
+	progresos map[clave]*Progreso
+}
+
+func NuevoSeguimiento() *Seguimiento {
+	return &Seguimiento{progresos: make(map[clave]*Progreso)}
+}
+
+// Actualizar crea el progreso la primera vez y lo modifica las siguientes.
+// En la primera vez se valida la página ANTES de guardar, para no dejar
+// registros a medias si el dato es inválido.
+func (s *Seguimiento) Actualizar(idUsuario, idLibro, totalPaginas, pagina int) (*Progreso, error) {
+	k := clave{idUsuario, idLibro}
+	p, existe := s.progresos[k]
+	if !existe {
+		nuevo, err := NuevoProgreso(idUsuario, idLibro, totalPaginas)
+		if err != nil {
+			return nil, err
+		}
+		if err := nuevo.Actualizar(pagina); err != nil {
+			return nil, err
+		}
+		s.progresos[k] = nuevo
+		return nuevo, nil
+	}
+	if err := p.Actualizar(pagina); err != nil {
+		return nil, err
+	}
+	return p, nil
+}
