@@ -3,7 +3,7 @@
 Proyecto integrador desarrollado en **Go** con programación funcional, encapsulación, manejo de errores, interfaces y servicios web.
 
 - **Autor:** Edward Guarderas (trabajo individual) · Ingeniería en Ciberseguridad, Universidad Internacional del Ecuador
-- **Fecha:** diciembre de 2026
+- **Fecha:** 14 de diciembre de 2026
 
 ## Objetivo
 Gestionar un catálogo de libros electrónicos y la biblioteca de cada lector: registro de libros y usuarios, búsqueda, adquisición, progreso de lectura, reseñas y reportes. Las funcionalidades se ofrecen por consola y como servicios web con JSON.
